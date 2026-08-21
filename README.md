@@ -26,5 +26,5 @@ npm run dev
 
 ## 요구 환경
 
-- Node.js 26.7.0
+- Node.js 26 이상 (`.nvmrc` 재현 버전: 26.7.0)
 - PostgreSQL 18
