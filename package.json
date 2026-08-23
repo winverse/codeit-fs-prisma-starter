@@ -11,9 +11,6 @@
   },
   "scripts": {
     "dev": "nodemon --env-file=./env/.env.development ./src/server.js",
-    "prisma:migrate": "dotenv -e ./env/.env.development -- npx prisma migrate dev",
-    "prisma:studio": "dotenv -e ./env/.env.development -- npx prisma studio",
-    "prisma:generate": "dotenv -e ./env/.env.development -- npx prisma generate",
     "format": "prettier --write . --ignore-unknown",
     "format:check": "prettier --check . --ignore-unknown",
     "lint": "eslint ."
