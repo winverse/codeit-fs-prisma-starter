@@ -10,12 +10,14 @@ Prisma CLI 설정, Prisma Client 연결과 관련 실행 스크립트는 강의 
 
 ## 시작하기
 
-`.nvmrc` 또는 `package.json#engines`에 지정된 Node.js 실행 환경에서 의존성을
-설치합니다.
+다음 명령으로 `package.json`에 적힌 패키지를 설치합니다.
 
 ```bash
-npm ci
+npm install
 ```
+
+`npm install`은 프로젝트에 필요한 패키지를 내려받아 `node_modules` 폴더에
+설치합니다.
 
 `env/.env.example`을 참고하여 Git에 포함되지 않는
 `env/.env.development`를 만들고, 삭제해도 되는 로컬 PostgreSQL의
@@ -31,7 +33,7 @@ PORT=5001
 DATABASE_URL="postgresql://<username>:<password>@localhost:5432/prisma_blog"
 ```
 
-의존성 설치가 끝나면 강의자료의 환경 변수와 Prisma 연결 설정 순서부터
+패키지 설치가 끝나면 강의자료의 환경 변수와 Prisma 연결 설정 순서부터
 진행합니다. `src/config/config.js`를 작성하기 전에는 개발 서버를 실행하지
 않습니다.
 
@@ -39,7 +41,7 @@ DATABASE_URL="postgresql://<username>:<password>@localhost:5432/prisma_blog"
 
 - 제공 코드: ESLint·Prettier, `jsconfig.json`, Express 시작 파일,
   시드 대상 안전 검사
-- 학생 작업: `src/config/config.js`, `prisma/schema.prisma`,
+- 학생 작업: `dotenv-cli` 설치, `src/config/config.js`, `prisma/schema.prisma`,
   `prisma.config.js`, `src/db/prisma.js`, Prisma 실행 스크립트, 모델·관계·
   마이그레이션, 시드 데이터 생성 순서, CRUD와 관계 쿼리, 트랜잭션, 인증·인가
 
@@ -48,5 +50,5 @@ DATABASE_URL="postgresql://<username>:<password>@localhost:5432/prisma_blog"
 
 ## 요구 환경
 
-- `.nvmrc`와 `package.json#engines`에 지정된 Node.js 실행 환경
+- Node.js
 - PostgreSQL
