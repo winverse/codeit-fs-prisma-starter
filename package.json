@@ -14,7 +14,6 @@
   },
   "scripts": {
     "dev": "nodemon --env-file=./env/.env.development ./src/server.js",
-    "seed": "node --env-file=./env/.env.development scripts/seed.js --allow-reset=prisma_blog",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint ."
