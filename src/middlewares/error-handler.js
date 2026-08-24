@@ -21,9 +21,9 @@ export const errorHandler = (error, _req, res, next) => {
 
   if (error instanceof HttpException) {
     return res.status(error.statusCode).json({
+      ...(error.details ?? {}),
       success: false,
       message: error.message,
-      ...(error.details ?? {}),
     });
   }
 
