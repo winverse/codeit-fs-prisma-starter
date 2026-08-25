@@ -1,1 +1,1 @@
-export { errorHandler } from './error-handler.js';
+export * from './error-handler.middleware.js';
