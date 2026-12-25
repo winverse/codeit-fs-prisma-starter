@@ -1,11 +1,15 @@
 import express from 'express';
+import cookieParser from 'cookie-parser';
 import { config } from '#config';
-import { errorHandler } from '#middlewares';
+import { errorHandler, authMiddleware } from '#middlewares';
 import { router as apiRouter } from './routes/index.js';
 
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
+app.use(authMiddleware);
+
 app.use('/api', apiRouter);
 
 app.use(errorHandler);

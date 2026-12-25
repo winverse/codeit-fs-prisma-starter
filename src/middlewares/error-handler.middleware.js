@@ -1,6 +1,7 @@
 import { isDevelopment } from '#config';
-import { HTTP_STATUS } from '#constants';
+import { HTTP_STATUS, PRISMA_ERROR } from '#constants';
 import { HttpException } from '#errors';
+import { Prisma } from '#generated/prisma/client.ts';
 
 export const errorHandler = (error, _req, res, next) => {
   if (res.headersSent) {
@@ -25,6 +26,17 @@ export const errorHandler = (error, _req, res, next) => {
       success: false,
       message: error.message,
     });
+  }
+
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    switch (error.code) {
+      case PRISMA_ERROR.UNIQUE_CONSTRAINT: {
+        return res.status(HTTP_STATUS.CONFLICT).json();
+      }
+      case PRISMA_ERROR.RECORD_NOT_FOUND: {
+        return res.status(HTTP_STATUS.NOT_FOUND).json();
+      }
+    }
   }
 
   const result = {

@@ -21,6 +21,14 @@ export function assertSafeSeedTarget({ databaseUrl, nodeEnv, args }) {
     databaseName !== DATABASE_NAME ||
     !isConfirmed
   ) {
+    console.log(nodeEnv);
+    console.log('!', !isPostgres);
+    console.log(!LOCAL_HOSTS.has(target.hostname));
+    console.log(
+      'databaseName !== DATABASE_NAME',
+      databaseName !== DATABASE_NAME,
+    );
+    console.log('!isConfirmed', !isConfirmed);
     throw new Error('Refusing to reset a database outside the local target');
   }
 
